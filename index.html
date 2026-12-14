@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMX-ACT: Say It, Watch It, Correct It</title>
+<meta name="description" content="Tell a low-cost robot arm what to do in plain words or by voice, watch it do it live in your browser, and correct it when it fails. A B.Tech Major Technical Project at IIT Mandi.">
+<meta name="theme-color" content="#0f4c81">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://harsh-vsharma.github.io/omx-act/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OMX-ACT: Say It, Watch It, Correct It">
+<meta property="og:description" content="Command a low-cost simulated robot arm in plain words or by voice, watch it live in your browser, and correct it when it fails.">
+<meta property="og:url" content="https://harsh-vsharma.github.io/omx-act/">
+<meta property="og:image" content="https://harsh-vsharma.github.io/omx-act/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OMX-ACT: Say It, Watch It, Correct It">
+<meta name="twitter:description" content="Command a low-cost simulated robot arm in plain words or by voice, watch it live in your browser, and correct it when it fails.">
+<meta name="twitter:image" content="https://harsh-vsharma.github.io/omx-act/assets/og.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">Major Technical Project</p>
+  <h1>OMX-ACT: Say It, Watch It, Correct It</h1>
+  <p class="pitch">Tell a low-cost robot arm what to do in plain words or by voice, watch it do it live in your browser, and correct it when it fails.</p>
+  <p class="byline">Harsh Vardhan Sharma · B.Tech Major Technical Project, IIT Mandi · Guide: Dr. Deepak Raina · Sep–Dec 2026</p>
+  <p class="links"><a href="https://github.com/harsh-vsharma" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/harsh-vsharma/" rel="noopener">LinkedIn</a></p>
+</header>
+
+<section id="live" class="card live" aria-labelledby="live-h">
+  <h2 id="live-h">Live demo</h2>
+  <p>A simulated robot arm in your browser. Type or say a command and watch it run.</p>
+  <a id="open" class="btn" href="https://harsh-v-sharma--omx-arm-sim.modal.run" target="_blank" rel="noopener">Open the live demo</a>
+  <div id="warm" class="warm" hidden>
+    <div id="bar" class="bar" role="progressbar" aria-label="Demo start-up progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
+    <div class="stage"><span id="label" class="label" aria-live="polite">Requesting a cloud container</span><span id="elapsed" class="elapsed"></span></div>
+    <p id="hint" class="hint">You can open it now; it finishes starting in the new tab.</p>
+  </div>
+  <p class="fine">Runs on a scale-to-zero cloud container, so the first visit after a quiet spell takes about 20 seconds. All visitors share one arm. Best on a laptop; on a phone, the video shows it all.</p>
+</section>
+
+<section id="video" aria-labelledby="video-h">
+  <h2 id="video-h">Demo video</h2>
+  <figure class="video">
+    <video controls muted loop autoplay playsinline preload="metadata" poster="assets/poster.jpg">
+      <source src="assets/demo.mp4" type="video/mp4">
+      Your browser cannot play this video.
+    </video>
+    <figcaption>The web app on a laptop, with a phone paired as the leader: the claw follows the phone while the observer, front and wrist cameras show the scene.</figcaption>
+  </figure>
+</section>
+
+<section id="try" aria-labelledby="try-h">
+  <h2 id="try-h">What you can try</h2>
+  <div class="grid">
+    <div class="card"><h3>Say or type a command</h3><p>"Put the purple box on the red disc." Chained commands work too. Typing "reset" restores the scene.</p></div>
+    <div class="card"><h3>Watch it live in 3D</h3><p>Observer, front and wrist cameras, with a plan table and an outcome check after each skill.</p></div>
+    <div class="card"><h3>Stop and rewind</h3><p>Stop it mid-motion and rewind any skill to its exact start state.</p></div>
+    <div class="card"><h3>Correct a failure</h3><p>Drag a "ghost claw" to a new goal, or take over by hand with the keyboard, mouse or phone.</p></div>
+    <div class="card"><h3>Drive it with a phone</h3><p>Pair a phone with a 4-digit code and use it as a 6-DoF leader for the claw.</p></div>
+    <div class="card"><h3>Talk to it</h3><p>Voice in English and Hinglish, hands-free after "Hey robot", and a spoken "stop".</p></div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <p>Four layers, all in simulation (MuJoCo).</p>
+  <ol class="layers">
+    <li><h3>Learn</h3><p>Three goal-conditioned ACT skills trained with LeRobot on a simulated ROBOTIS OMX-F (5 joints + claw, about USD 500): PICK 50/50, MOVE 49/50, PLACE 49/49 on unseen scenes.</p></li>
+    <li><h3>Execute</h3><p>An executor sequences the skills, checks the scene after each and retries: 73/80 commands, against 48/80 for one end-to-end ACT policy. On the same 50 unseen scenes: 46/50, against 3/50 for a fine-tuned SmolVLA.</p></li>
+    <li><h3>Understand</h3><p>An LLM (Groq) constrained to one tool call over a twelve-command skill grammar, grounded and checked in code: 124/129 correct plans. An offline rules planner also handles chained commands and Hinglish.</p></li>
+    <li><h3>Correct</h3><p>Each skill takes a pose goal, so a failed skill can be corrected by editing its goal and running the same frozen skill again, or by taking over by hand. Exact-state rewind lets both start from the same failed state. This part is being written up as a paper.</p></li>
+  </ol>
+  <p class="stack">Python, PyTorch, LeRobot (ACT), MuJoCo, Gymnasium, React, three.js, TypeScript, WebXR, Modal.</p>
+</section>
+
+<section id="progress" aria-labelledby="progress-h">
+  <h2 id="progress-h">Progress</h2>
+  <ul class="timeline">
+    <li><time>29 Sep 2026</time><span>Simulated OMX-F arm in MuJoCo, inverse kinematics and scripted experts, LeRobot dataset recording, first ACT training runs.</span></li>
+    <li><time>21 Oct 2026</time><span>Natural-language commands through an LLM planner; multi-box scenes with coloured discs.</span></li>
+    <li><time>24 Oct 2026</time><span>Learned skills (PICK → MOVE → PLACE) carry out commands end to end.</span></li>
+    <li><time>4 Nov 2026</time><span>The browser app goes live on Modal (first public release).</span></li>
+    <li><time>23–24 Nov 2026</time><span>Stop and exact-state rewind; correcting a skill by editing its goal (ghost claw) or taking over.</span></li>
+    <li><time>2–3 Dec 2026</time><span>Voice commands in English and Hinglish, "Hey robot" wake word, the phone as a 6-DoF leader.</span></li>
+    <li><time>14 Dec 2026</time><span>Corrections and phone control on the public demo (current release).</span></li>
+    <li class="next"><time>Next</time><span>A pilot study with people, the real arm, and the paper.</span></li>
+  </ul>
+</section>
+
+<section id="code" aria-labelledby="code-h">
+  <h2 id="code-h">Code</h2>
+  <p>The source code is in a private repository while the paper is in preparation, and will be released with it. It has about 21,000 lines of Python and 7,300 of TypeScript, with 321 tests. I'm happy to walk through it in an interview. <a href="https://www.linkedin.com/in/harsh-vsharma/" rel="noopener">Contact me on LinkedIn</a>.</p>
+</section>
+
+<footer>© 2026 Harsh Vardhan Sharma · Last updated 14 Dec 2026</footer>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
